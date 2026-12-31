@@ -1,9 +1,31 @@
+# 2026-12-31 Joy Ziteng https://github.com/joyziteng
+# Consolidates the nine stale dependabot pull requests (#2, #5–#12) into one coherent
+# requirements bump for the Python 2.7 / Ubuntu 16.04 control stack.
+#
+# Three of those PRs proposed versions that dropped Python 2 entirely
+# (numpy 1.22 requires >=3.8, ipython 7.16 requires >=3.6, certifi 2022.12.7
+# requires >=3.6), which would have broken `pip install -r requirements.txt`
+# on the telescope's Ubuntu 16.04 box. Each package is therefore bumped to the
+# last release that still supports Python 2.7, verified against PyPI metadata:
+#
+#   certifi  2017.7.27.1 -> 2021.10.8   (ships a py2.py3 wheel)
+#   numpy    1.13.3      -> 1.16.6      (last Python 2 numpy; cp27 wheels exist)
+#   ipython  5.3.0       -> 5.8.0       (last Python 2 ipython)
+#   Babel    2.5.1       -> 2.9.1       (requires_python >=2.7)
+#   urllib3  1.22        -> 1.24.3      (requests 2.20 pins urllib3 <1.25,
+#                                        so dependabot's 1.26.5 would conflict)
+#   Pygments 2.2.0       -> 2.5.2       (last Python 2 release; 2.6+ requires >=3.5)
+#   PyYAML   3.12        -> 5.4         (requires_python >=2.7)
+#   Jinja2   2.9.6       -> 2.11.3      (requires_python >=2.7)
+#   requests 2.18.4      -> 2.20.0      (chardet 3.0.4 and idna 2.6 below
+#                                        satisfy its <3.1 / <2.8 pins)
+#
 alabaster==0.7.10
 argh==0.26.2
-Babel==2.5.1
+Babel==2.9.1
 backports-abc==0.5
 backports.shutil-get-terminal-size==1.0.0
-certifi==2017.7.27.1
+certifi==2021.10.8
 chardet==3.0.4
 cycler==0.10.0
 decorator==4.1.2
@@ -15,16 +37,16 @@ future==0.16.0
 futures==3.1.1
 idna==2.6
 imagesize==0.7.1
-ipython==5.3.0
+ipython==5.8.0
 ipython-genutils==0.2.0
-Jinja2==2.9.6
+Jinja2==2.11.3
 katcp==0.6.2
 linecache2==1.0.0
 livereload==2.5.1
 MarkupSafe==1.0
 matplotlib==2.0.2
 mock==2.0.0
-numpy==1.13.3
+numpy==1.16.6
 odict==1.6.2
 pathlib2==2.3.0
 pathtools==0.1.2
@@ -36,12 +58,12 @@ port-for==0.3.1
 prompt-toolkit==1.0.15
 ProxyTypes==0.9
 ptyprocess==0.5.2
-Pygments==2.2.0
+Pygments==2.5.2
 pyparsing==2.2.0
 python-dateutil==2.6.1
 pytz==2017.2
-PyYAML==3.12
-requests==2.18.4
+PyYAML==5.4
+requests==2.20.0
 scandir==1.5
 simplegeneric==0.8.1
 singledispatch==3.4.0.3
@@ -56,7 +78,7 @@ traceback2==1.4.0
 traitlets==4.3.2
 typing==3.6.2
 unittest2==1.1.0
-urllib3==1.22
+urllib3==1.24.3
 watchdog==0.8.3
 wcwidth==0.1.7
 -e git://github.com/casper-astro/tftpy.git#egg=tftpy-0.6.3_fork-py2.7.egg
